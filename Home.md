@@ -6,7 +6,8 @@ This page is the **hub** for the wiki. It summarizes how modules relate to each 
 
 https://konnaxion.com/ekoh/dashboard to visit it!
 
-https://kingklown.wiki/ for an illustrated presentation.
+[For an illustrated presentation.](https://kingklown.wiki/) for an illustrated presentation of the purpose.
+
 ---
 
 ## Wiki structure
