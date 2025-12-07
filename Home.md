@@ -6,7 +6,7 @@ This page is the **hub** for the wiki. It summarizes how modules relate to each 
 
 https://konnaxion.com/ekoh/dashboard to visit it!
 
-[For an illustrated presentation.](https://kingklown.wiki/) for an illustrated presentation of the purpose.
+[For an illustrated presentation of the purpose of Konnaxion, the "Knowledge Plateform".](https://kingklown.wiki/)
 
 ---
 
