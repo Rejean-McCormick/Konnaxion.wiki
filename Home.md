@@ -1,82 +1,77 @@
-# Konnaxion – Civic Workflows & Module Interactions
+# Konnaxion
 
-Konnaxion is a socio‑technical framework for coordinating people, knowledge, and action through an ethical, modular civic architecture built on the KOA model: **KonnectED, Ethikos, Kreative, keenKonnect, EkoH, Smart Vote**. 
+Konnaxion is an **ecosystem system** in the **kOA Digital Ecosystem** and a **platform** in its own product scope. It coordinates civic deliberation, consultation, contextual expertise, learning, collaboration, creative work, administration and related application surfaces.
 
-This page is the **hub** for the wiki. It summarizes how modules relate to each other, and it links to detailed pages for each sub‑module. For implementation details (models, services, parameters), use the dedicated technical page linked at the end.
+Konnaxion keeps authority over its own domain state even when it is deployed as a subsystem under kOA-Linux.
 
-https://konnaxion.com/ekoh/dashboard to visit it!
+## Core architecture rule
 
-[For an illustrated presentation of the purpose of Konnaxion, the "Knowledge Plateform".](https://kingklown.wiki/)
+> **Single Truth, Multiple Readings.**
 
----
+A source fact remains owned by the domain that captured it. A derived reading can interpret that source under an explicit lens, but it does not rewrite the source.
 
-## Wiki structure
+```text
+source fact
+    ↓
+baseline
+    ↓
+optional lens + contextual snapshot
+    ↓
+derived reading
+```
 
-Overall structure:
+## Main Konnaxion areas
 
-* **Konnaxion – Civic Workflows & Module Interactions** *(this page)*
+### Civic / ethiKos
 
-### KonnectED
+- **Korum** — structured deliberation: topics, stances, arguments, evidence, argument impact, participation roles and visibility.
+- **Konsultations** — consultation/intake/formal decision source boundary.
+- **Smart Vote** — derived readings and contextual aggregation.
+- **EkoH** — expertise, ethics/reliability context, privacy and rating access.
 
-* [[Knowledge]] — Collaborative Learning Library: catalog, recommendations, co‑creation, forums, progress tracking. 
-* [[CertifiKation]] — Skills & Certification: paths, evaluations, peer validation, portfolios, credentials. 
+### Learning and credentials
 
-### Ethikos
+- **Knowledge** — knowledge resources and learning-library capabilities in KonnectED.
+- **CertifiKation** — certification paths, evaluations, peer validation, portfolios and interoperability in KonnectED.
 
-* [[Korum]] — Structured Debates: topics, −3…+3 stances, threaded arguments, expert cohorts, summaries. 
-* [[Konsultations]] — Public Consultations & Feedback: time‑boxed consultations, citizen suggestions, weighted ballots, impact tracking. 
+### Collaboration and creation
 
-### Kreative
+- **Konstruct** — project collaboration capabilities implemented in keenKonnect.
+- **Stockage** — project/document repository capabilities implemented in keenKonnect.
+- **Kontact** — networking/opportunity UI surface.
+- **Konservation** — creative/cultural archive and preservation capabilities implemented in Kreative.
+- **TeamBuilder** — problem/team formation and builder sessions.
 
-* [[Konservation]] — Creative Content & Cultural Preservation: digital archives, virtual exhibitions, AI‑enriched catalog, partner collections. 
-* [[Kontact]] — Collaboration & Networking: profiles, intelligent matching, collaboration rooms, opportunities, endorsements. 
+### Administration
 
-### keenKonnect
+- **Kontrol** — Konnaxion administration, moderation, users/roles, audit and configuration views.
 
-* [[Konstruct]] — Project Collaboration Spaces: project workspaces, tasks, chat, AI insights, project ratings. 
-* [[Stockage]] — Secure Repository & Versioned Storage: document/blueprint storage, versioning, indexing, real‑time sync. 
+## Architecture pages
 
-### Kollective Intelligence
+- [[Konnaxion – Technical Architecture & Services|Konnaxion-#U2013-Technical-Architecture-&-Services]]
+- [[Glossary]]
+- [[Implementation Alignment|Implementation-Alignment]]
 
-* [[EkoH]] — Reputation & Expertise: multidimensional scoring, ethical multipliers, privacy controls, audit trails. 
-* [[Smart Vote]] — Weighted Voting System: EkoH‑weighted voting, multiple modalities, emerging‑expert detection, analytics. 
+## Civic pages
 
-Use this section as the navigation menu for the wiki: start from the KOA area you care about, then dive into its sub‑module page for details.
+- [[Korum]]
+- [[Konsultations]]
+- [[EkoH]]
+- [[Smart Vote|Smart-Vote]]
 
----
+## Learning/collaboration pages
 
-## Civic workflow at a glance
+- [[Knowledge]]
+- [[CertifiKation]]
+- [[Konstruct]]
+- [[Stockage]]
+- [[Kontact]]
+- [[Konservation]]
+- [[TeamBuilder]]
+- [[Kontrol]]
 
-The README outlines a civic workflow “proposal → deliberation → decision → action.” 
-The KOA modules map onto that pipeline as follows:
+## External ecosystem systems
 
-1. **Learn & build competence – KonnectED**
-   People explore resources and courses in **Knowledge**, then earn certifications through **CertifiKation**, building skills and portfolios.
+Orgo, Kristal, SemantiK Architect and kOA-Linux are **separate ecosystem systems**, not Konnaxion modules.
 
-2. **Deliberate & consult – Ethikos**
-   Complex issues are debated in **Korum** with nuanced stances and arguments, while broader participation is organized via **Konsultations** for structured public input.
-
-3. **Weigh & decide – Kollective Intelligence**
-   **EkoH** computes domain‑specific reputation and ethics scores; **Smart Vote** uses them to weight ballots and stances, exposing both raw and weighted outcomes.
-
-4. **Execute & coordinate – keenKonnect**
-   Adopted proposals become projects in **Konstruct**, with tasks, chat, and AI summaries, while **Stockage** manages all related documents and blueprints.
-
-5. **Preserve & connect – Kreative**
-   Outputs are archived and exhibited through **Konservation**, and relationships and opportunities are managed via **Kontact**, feeding back into future cycles of work.
-
----
-
-## Technical architecture and services
-
-For details about:
-
-* service code‑names and how they map to Django modules
-* core models and configuration parameters (thresholds, limits, routes)
-* real‑time infrastructure (Channels/Redis), ETL jobs, and analytics flows
-
-see the dedicated technical page:
-
-* [[Konnaxion – Technical Architecture & Services]]
-
-That page consolidates the “technicalities” from the module specifications and the original system‑overview draft, so this hub can stay focused on workflows and navigation.
+No active Orgo, Kristal or SemantiK Architect adapter is present in the supplied Konnaxion code snapshot. Future integration must use explicit contracts rather than shared internal tables.

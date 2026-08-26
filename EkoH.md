@@ -1,75 +1,55 @@
-**EkoH (Reputation & Expertise)** — first sub‑module under **Kollective Intelligence**.  
- Implements seven core services with clear code‑names, supported by dedicated models and fixed parameters.
+# EkoH — Expertise, Ethics and Rating Access
 
----
+EkoH is a Konnaxion **domain/service boundary**, not a global reputation authority and not a voting engine.
 
-### **1\) Functional Services (and expected files)**
+Canonical backend:
 
-Code‑name list per the v14 inventory; each code‑name maps to a Django service module (e.g., `services/scoring.py` contains `multidimensional_scoring`).
+```text
+backend/konnaxion/ekoh/
+```
 
-| Display name | Code name / service | Purpose / behavior | Likely file or module |
-| ----- | ----- | ----- | ----- |
-| Multidimensional Scoring | `multidimensional_scoring` | Compute per‑user/content scores across axes (quality, frequency, relevance, expertise). | `services/scoring.py` |
-| Criteria Customization | `configuration_weights` | Adjust scoring weights per axis/domain; read from stored configuration. | `services/configuration.py` (reads `ScoreConfiguration`) |
-| Automatic Contextual Analysis | `contextual_analysis` | AI tweaks sub‑scores in real time by topic/history/complexity signals. | `services/contextual_analysis.py` |
-| Dynamic Privacy | `privacy_settings` | Enforce anonymity/pseudonym modes while still exposing merit outputs. | `services/privacy.py` |
-| History & Traceability | `score_history` | Persist every recalculation/config change for auditability. | `services/history.py` (+ model hooks) |
-| Interactive Visualizations | `score_visualization` | Serve aggregated data for dashboards/skill maps/matrices. | `services/visualization.py` |
-| Expertise Classification by Field | `expertise_field_classification` | Bind scores to formal knowledge domains (taxonomy). | `services/expertise.py` |
+## Current data model
 
-—
+- `ExpertiseCategory` — hierarchical expertise taxonomy;
+- `UserExpertiseScore` — user/domain expertise score;
+- `UserEthicsScore` — governed ethics/reliability context;
+- `ScoreConfiguration` — scoring configuration;
+- `ScoreHistory` — score-change trace;
+- `ConfidentialitySetting` — identity privacy;
+- `RatingVisibilitySetting` — rating visibility policy;
+- `RatingAccessScope` — hierarchical disclosure scope;
+- `RatingScopeSubject` — subject membership in a scope;
+- `RatingAccessGrant` — viewer grant;
+- `ContextAnalysisLog` — contextual analysis record.
 
-### **2\) Backend Functionalities**
+## Expertise semantics
 
-* **Reputation engine & triggers.** A Django service updates users’ domain‑specific Ekoh scores from platform activity; scheduled Celery jobs perform periodic recalculation, and event hooks apply immediate updates on impactful actions.
+Expertise is **domain-bounded**. A high score in one category is not universal authority in another category.
 
-* **Ethical multiplier.** An ethics score multiplies domain expertise to produce final influence weights (raises for constructive behavior, lowers for flagged behavior).
+The multidimensional scoring path normalizes evidence axes and stores bounded domain scores. Lack of expertise is neutral rather than negative merit.
 
-* **Smart‑Vote integration.** Voting across modules (e.g., Ethikos) is weighted by the voter’s relevant Ekoh score; live results may be pushed via Channels.
+## Context analysis
 
-* **Cross‑module APIs.** Provides shared search/notifications/feed/recommendation surfaces that consume Ekoh signals (e.g., leaderboards, relevance).
+The current contextual-analysis path is deliberately **non-authoritative**: analysis can be recorded without silently modifying `UserExpertiseScore`.
 
-* **Quality controls.** Thresholds and moderation safeguards prevent brigading/spam from distorting reputation and consensus.
+## Privacy and disclosure
 
-—
+Rating visibility is decided server-side. The current access resolver applies a deterministic order including self, staff, scoped grants, public policy and deny behavior.
 
-### **3\) Database Models (OLTP)**
+Identity confidentiality and rating visibility are separate policies.
 
-Canonical tables powering EkoH scoring, ethics, audit, and privacy.
+## Smart Vote relationship
 
-| Table / Model | Purpose | Key fields |
-| ----- | ----- | ----- |
-| `ExpertiseCategory` | Domain taxonomy for expertise classification. | `id`, `name` |
-| `UserExpertiseScore` | Per‑user per‑domain raw/weighted score. | `id`, `user`, `category`, `raw_score`, `weighted_score` |
-| `UserEthicsScore` | Per‑user ethical multiplier (applied to expertise). | `user` (PK), `ethical_score` |
-| `ScoreConfiguration` | Named weights/coefficients (global or per field). | `id`, `weight_name`, `weight_value`, `field` |
-| `ContextAnalysisLog` | AI context adjustments applied to scores. | `id`, `entity_type`, `entity_id`, `field`, `input_metadata` (JSON), `adjustments_applied` (JSON) |
-| `ConfidentialitySetting` | User privacy level for identity display near scores. | `user` (PK), `level` (enum: public/pseudonym/anonymous) |
-| `ScoreHistory` | Full audit trail of score changes. | `id`, `merit_score` (FK), `old_value`, `new_value`, `change_reason` |
+```text
+EkoH context
+    ↓
+explicit consultation/lens context
+    ↓
+Smart Vote reading
+```
 
-—
+EkoH may influence a declared advisory reading. It does not own the source vote/stance and does not assign a universal personal voting power.
 
-### **4\) Supporting Configuration (frozen)**
+## K-Port
 
-Finalized parameters for EkoH engine and domain taxonomy.
-
-* **Initial axis weights:** `quality=1.000`, `expertise=1.500`, `frequency=0.750` → used by `multidimensional_scoring`.
-
-* **Ethical multiplier bounds:** floor `0.20`, cap `1.50`.
-
-* **Expertise domains:** `EXPERTISE_DOMAIN_CHOICES` (26 ISO‑based domains; seeded fixtures).
-
-—
-
-### **5\) Schedules & runtime**
-
-* **Periodic recomputation:** Celery Beat tasks (nightly/interval) to refresh Ekoh scores and any precomputed leaderboards; monitored in CI/ops.
-
-* **Realtime delivery:** Optionally push score/leaderboard deltas or weighted results via Django Channels \+ Redis.
-
-—
-
-### **Summary**
-
-EkoH exposes seven concrete services (`multidimensional_scoring`, `configuration_weights`, `contextual_analysis`, `privacy_settings`, `score_history`, `score_visualization`, `expertise_field_classification`) mapped to Django service modules; it persists expertise/ethics/traceability/privacy via dedicated tables and operates under fixed, reviewable parameters. It is the weighting backbone for Smart‑Vote and cross‑module relevance, with periodic recomputation and optional realtime updates.    
-
+K-Port is an **EkoH evidence application/gateway**. It can normalize/qualify evidence entering the EkoH boundary; it is not a peer system of Konnaxion and does not own EkoH scores.

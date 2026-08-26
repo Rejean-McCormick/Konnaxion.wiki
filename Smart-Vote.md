@@ -1,72 +1,67 @@
-**Smart Vote (Weighted Voting System)** — second sub‑module under **Kollective Intelligence**.  
- Implements six core services with explicit code‑names, backed by vote/aggregation models, global parameters, and analytics pipelines.
+# Smart Vote — Contextual Readings
 
----
+Smart Vote owns **declared derived readings**, lens semantics and related aggregation. It does not own the source facts it interprets.
 
-### **1\) Functional Services (and expected files)**
+Canonical backend:
 
-| Display name | Code name / service | Purpose / behavior | Likely file or module |
-| ----- | ----- | ----- | ----- |
-| Dynamic Weighted Voting | `dynamic_weighted_vote` | Re‑weights each vote in real time using the voter’s EkoH domain weight. | `services/dynamic_weighted_vote.py` |
-| Flexible Voting Modalities | `voting_modalities` | Supports approval, ranking, rating, preferential ballots; modality parameters drive tally logic. | `services/voting_modalities.py` |
-| Emerging Expert Detection | `emerging_expert_detection` | Flags users whose EkoH score is rising sharply to surface new experts. | `tasks/emerging_expert_detection.py` |
-| Transparency of Results | `vote_transparency` | Publishes raw and weighted totals with context (no private data). | `services/vote_transparency.py` |
-| Advanced Result Visualizations | `vote_result_visualization` | Produces histograms, distributions, network graphs for outcomes. | `services/vote_result_visualization.py` |
-| Cross‑Module Integration | `cross_module_vote_integration` | Makes Smart Vote available across modules (e.g., debates, content, projects). | `services/cross_module_vote_integration.py` |
+```text
+backend/konnaxion/smart_vote/
+```
 
----
+## Core rule
 
-### **2\) Backend Functionalities**
+```text
+source participation
+≠ baseline
+≠ contextual reading
+```
 
-* **Vote intake & aggregation.** API records a per‑user vote on a target (`target_type`, `target_id`), applies EkoH‑weighted scoring, and updates an aggregated result object; concurrency‑safe updates with immediate read‑back for live UIs.
+For ethiKos:
 
-* **Modalities engine.** Aggregation logic switches by `VoteModality` parameters (approval/rating/ranking/preferential); modality configuration stored and read at runtime.
+```text
+EthikosTopic + EthikosStance
+        ↓ source facts
+baseline aggregation
+        ↓
+SourceConsultationBinding
+ConsultationRelevance
+EkoH context
+        ↓
+Smart Vote advisory reading
+```
 
-* **Realtime delivery.** Updated tallies pushed via Django Channels \+ Redis for live dashboards and pages displaying current consensus.
+## Current API
 
-* **Cohort/segment views.** Aggregator exposes filtered outcomes (e.g., experts‑only, verified‑only) when the calling module requests segmented results.
+```text
+POST /api/v1/smart-vote/cast/
+GET  /api/v1/smart-vote/readings/ethikos-topic/<topic_id>/
+```
 
-* **Cross‑module linkage.** Generic mapping allows any app entity to become a vote target (e.g., debates, consultations, projects).
+The reading endpoint exposes a baseline and a separate `ekoh_weighted_v1` reading when a binding exists.
 
----
+## Current reading metadata
 
-### **3\) Database Models (OLTP)**
+The reading service produces, among other fields:
 
-| Table / Model | Purpose | Key fields |
-| ----- | ----- | ----- |
-| `Vote` | Stores each user vote (raw value \+ weighted value). | `id`, `user`, `target_type`, `target_id`, `raw_value`, `weighted_value` |
-| `VoteModality` | Config for voting modes (approval, ranking, rating, preferential). | `id`, `name`, `parameters` (JSON) |
-| `EmergingExpert` | Flags users with sharp reputation gains. | `id`, `user`, `detection_date`, `score_delta` |
-| `VoteResult` | Aggregated totals per target (cumulative weighted sums \+ counts). | `id`, `target_type`, `target_id`, `sum_weighted_value`, `vote_count` |
-| `IntegrationMapping` | Cross‑module link from vote context to other modules’ objects. | `id`, `module_name`, `context_type`, `mapping_details` (JSON) |
+- `reading_key`;
+- `lens_hash`;
+- `snapshot_ref`;
+- `computed_at`;
+- result payload;
+- participant-level trace/detail when allowed by rating-access policy.
 
----
+## Contextual weight
 
-### **4\) Supporting Configuration (frozen)**
+A Smart Vote weight is specific to the declared consultation/lens/context. It is **not a permanent global voting power attached to the user**.
 
-* **Vote modalities:** `"approval" | "ranking" | "rating" | "preferential"` (`VOTE_MODALITY_CHOICES`).
+## Advisory exclusions
 
-* **Emerging expert threshold:** `+15%` EkoH delta over 30 days.
+A declared advisory exclusion can set a participant's reading weight to zero while leaving the source stance in the baseline. This preserves source history and makes the advisory transformation explicit.
 
-* **Strong consensus threshold:** `≥ 75%` weighted agreement.
+## Reproducibility
 
----
+The current service hashes the EkoH input snapshot used for a reading. If a reading is treated as durable/published/replayable, the corresponding inputs must also be recoverable; a hash alone identifies data but does not store it.
 
-### **5\) Schedules, Analytics & Runtime**
+## Implementation alignment
 
-* **Realtime channel layer:** `channels_redis.core.RedisChannelLayer` used for live result pushes.
-
-* **Analytics ETL:** `etl_smart_vote` runs every **10 minutes** to load OLTP deltas into `smart_vote_fact`; retention **5 years**; cached views power `/reports/smart-vote`.
-
-* **UI surfaces:**
-
-  * **Konsensus Center** (end‑user portal with live polls/results): `/konsensus`.
-
-  * **Insights dashboard (read‑only analytics):** `/reports/smart-vote`.
-
----
-
-### **Summary**
-
-Smart Vote provides modality‑aware, EkoH‑weighted voting with real‑time aggregation, transparent reporting, and cross‑module targeting. Its models (`Vote`, `VoteModality`, `VoteResult`, `EmergingExpert`, `IntegrationMapping`), frozen parameters, and analytics pipelines make it the consensus backbone across the platform.
-
+The older ballot path still contains `Vote.weighted_value` and `VoteResult.sum_weighted_value`. These should not become the architecture model for source participation. See [[Implementation Alignment|Implementation-Alignment]].
