@@ -71,6 +71,10 @@ Logical consultation/intake/formal-decision source boundary. It is not identical
 
 Konnaxion domain for expertise taxonomy/scores, ethics/reliability context, privacy and rating access.
 
+## ISCED-F 2013 / CITE-F 2013
+
+UNESCO classification of fields of education and training used by EkoH as its expertise-domain backbone. The full classification contains 11 broad / 29 narrow / about 80 detailed fields; EkoH uses a default **10 / 26 / 77 = 113-category** domain-bearing profile. A code classifies a domain; it is not an expertise score or voting weight. See [[EkoH Expertise Taxonomy|EkoH-Expertise-Taxonomy]].
+
 ## Smart Vote
 
 Konnaxion domain for declared derived readings and related aggregation/lens semantics.

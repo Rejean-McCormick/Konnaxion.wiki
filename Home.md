@@ -57,6 +57,7 @@ derived reading
 - [[Korum]]
 - [[Konsultations]]
 - [[EkoH]]
+- [[EkoH Expertise Taxonomy|EkoH-Expertise-Taxonomy]]
 - [[Smart Vote|Smart-Vote]]
 
 ## Learning/collaboration pages

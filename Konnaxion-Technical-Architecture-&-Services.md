@@ -98,6 +98,8 @@ Implemented state includes:
 
 EkoH expertise is domain-bounded. Its contextual-analysis service records non-authoritative analysis rather than silently mutating expertise scores. Rating disclosure is resolved server-side by the EkoH rating-access service.
 
+The canonical expertise taxonomy is **UNESCO ISCED-F 2013 / CITE-F 2013**. EkoH uses a version-pinned domain-bearing profile of **10 broad / 26 narrow / 77 detailed = 113 categories**; see [[EkoH Expertise Taxonomy|EkoH-Expertise-Taxonomy]].
+
 ## 6. Smart Vote
 
 Canonical backend package:

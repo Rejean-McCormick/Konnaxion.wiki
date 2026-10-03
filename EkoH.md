@@ -22,6 +22,12 @@ backend/konnaxion/ekoh/
 - `RatingAccessGrant` — viewer grant;
 - `ContextAnalysisLog` — contextual analysis record.
 
+## Canonical expertise taxonomy
+
+EkoH uses **UNESCO ISCED-F 2013 / CITE-F 2013** as its external domain hierarchy. The full classification contains 11 broad / 29 narrow / about 80 detailed fields; the default EkoH expertise-bearing profile contains **10 broad (`01`–`10`) / 26 substantive narrow / 77 substantive detailed = 113 categories**.
+
+The taxonomy is hierarchical (`code`, `parent`, `depth`, `path`) and version-pinned. An ISCED-F category identifies a domain; it does not by itself prove expertise or create voting influence. See [[EkoH Expertise Taxonomy|EkoH-Expertise-Taxonomy]].
+
 ## Expertise semantics
 
 Expertise is **domain-bounded**. A high score in one category is not universal authority in another category.

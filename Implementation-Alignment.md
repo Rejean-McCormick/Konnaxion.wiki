@@ -6,6 +6,8 @@ This page lists the current code areas that should change so implementation and 
 
 `EthikosTopic.expertise_category` currently references a compatibility taxonomy under `kollective_intelligence`. New canonical references should use `ekoh.ExpertiseCategory`, with the required data/schema migration.
 
+The EkoH-owned taxonomy is **UNESCO ISCED-F 2013 / CITE-F 2013**, with a default domain-bearing profile of **10 broad / 26 substantive narrow / 77 substantive detailed = 113 categories**. Do not recreate the old flat “26 ISO-based domains” list. See [[EkoH Expertise Taxonomy|EkoH-Expertise-Taxonomy]].
+
 ## 2. `kollective_intelligence` compatibility paths
 
 The codebase still contains the `konnaxion.kollective_intelligence` package and compatibility vote APIs. New EkoH and Smart Vote functionality should use:
