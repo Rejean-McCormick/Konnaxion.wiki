@@ -1,5 +1,7 @@
 # Kontact — Networking and Opportunities Surface
 
+> **December 7, 2026 update:** FakePlant 900 has guarded fixture import and collision handling in source. It is not evidence that Neon, SSO or a common runtime is deployed. See [FakePlant Synthetic Persona Boundary](FakePlant-Synthetic-Persona-Boundary). Dated evidence below retains its original scope.
+
 Kontact is a **Konnaxion application/interface capability**, not a separate ecosystem system.
 
 The current snapshot contains a frontend module under:

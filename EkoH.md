@@ -8,6 +8,16 @@ Canonical backend:
 backend/konnaxion/ekoh/
 ```
 
+## December 6 catalogue and portfolio boundary
+
+The owner boundary records an ESCO reference catalogue and vocabulary search in lot 02, with disposable PostgreSQL import/search reported as passed. Real World qualification is pending; personal admissions and discovery are not claimed implemented by that lot. Arketype PRF-24 describes a candidate portfolio, not automatic local admission. Framework identity and issuer evidence remain independently owned.
+
+The source tree separates catalogue (`ekoh/catalog/`), models (`ekoh/models/`) and services (`ekoh/services/`). The catalogue's `esco_source.py`, `occupation_context.py`, `projection.py` and `storage.py` are distinct from `experience_input.py`, `experience_consent.py`, `competence_input.py`, `rating_access.py` and `expertise_reading.py` under services. Their presence is not evidence that the entire admission/discovery journey is qualified. The domain must distinguish an external vocabulary reference, a declared personal experience, consent for use and a governed score/read projection.
+
+A lack of expertise is not negative merit; ratings remain domain-bound and disclosure is resolved deterministically. Contextual AI analysis is non-authoritative absent governed evidence updating score state.
+
+**Source basis (7 December snapshot):** `Konnaxion/docs/Technical-Reference/BOUNDARIES_AND_OWNERSHIP.md`; `Konnaxion/backend/konnaxion/ekoh/catalog/esco_source.py`; `Konnaxion/backend/konnaxion/ekoh/catalog/occupation_context.py`; `Konnaxion/backend/konnaxion/ekoh/catalog/projection.py`; `Konnaxion/backend/konnaxion/ekoh/catalog/storage.py`; `Konnaxion/backend/konnaxion/ekoh/services/experience_input.py`; `Konnaxion/backend/konnaxion/ekoh/services/experience_consent.py`; `Konnaxion/backend/konnaxion/ekoh/services/competence_input.py`; `Konnaxion/backend/konnaxion/ekoh/services/rating_access.py`; `Konnaxion/backend/konnaxion/ekoh/services/expertise_reading.py`. Source inspection only; no fresh test run.
+
 ## Current data model
 
 - `ExpertiseCategory` — hierarchical expertise taxonomy;

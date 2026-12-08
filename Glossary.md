@@ -86,3 +86,21 @@ A product/navigation umbrella and compatibility area. It is **not the canonical 
 ## Gateway
 
 A controlled boundary that validates, normalizes, qualifies or routes data. A gateway does not become owner of the destination domain merely by controlling passage.
+
+## Référence propriétaire — snapshot du 7 décembre 2026
+
+Owner vocabulary; implementation status remains separate.
+
+### Konnaxion
+
+**Konnaxion** is an **ecosystem system** in the kOA Digital Ecosystem. In its own scope it is also a **platform** because it contains multiple product domains, applications, services and shared capabilities.
+
+When hosted or integrated by kOA-Linux, Konnaxion may be called a **subsystem from the kOA-Linux scope**. That host-relative term does not transfer Konnaxion's internal authority.
+
+### Domain
+
+A **domain** owns a coherent set of business semantics and authoritative state. A domain can be physically implemented by one Django app, several apps, or shared infrastructure.
+
+Logical domain boundaries do not require one database per domain, but they require explicit write ownership.
+
+Source du dépôt : `docs/Technical-Reference/GLOSSARY.md` (extrait documentaire ; les résultats de test mentionnés sont ceux de la source, non réexécutés pour cette mise à jour).

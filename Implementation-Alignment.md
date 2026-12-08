@@ -1,5 +1,14 @@
 # Konnaxion — Implementation Alignment
 
+> **December 7, 2026 update:** FakePlant 900 has guarded fixture import and collision handling in source. It is not evidence that Neon, SSO or a common runtime is deployed. See [FakePlant Synthetic Persona Boundary](FakePlant-Synthetic-Persona-Boundary). Dated evidence below retains its original scope.
+
+## October 27, 2026 — source-verified update
+
+The older sections below are retained for context; read the current code-backed checkpoint: [Source-verified code status — October 27, 2026](Code-Status-2026-10-27).
+
+**The active v0.8.0 release line is undergoing RC closure; repository/API/identity code exists, but higher-level release qualification is separate.**
+
+
 This page lists the current code areas that should change so implementation and architecture use the same ownership model. It is a technical reference, not a project-management log.
 
 ## 1. EkoH expertise taxonomy
@@ -70,4 +79,4 @@ Do not mix ethiKos stances, Smart Vote source ballots and Smart Vote derived rea
 
 ## 10. External ecosystem adapters
 
-No active Konnaxion adapter is present for Orgo, Kristal or SemantiK Architect in the supplied snapshot. Add dedicated boundary/adapters only when a concrete use case is implemented; do not import their internal persistence models into Konnaxion.
+The direct Konnaxion–Orgo Interaction Kernel adapter is present in the supplied source. Its documented local September 21 qualification covers decision execution and durable impact publication, with identical replay and divergent replay conflict cases. It does not establish a production deployment or qualification for unrelated Kristal or Architect adapters. Do not import external persistence models into Konnaxion. The earlier blanket absence statement is superseded for this explicit boundary.

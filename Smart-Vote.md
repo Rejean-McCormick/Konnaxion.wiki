@@ -8,6 +8,14 @@ Canonical backend:
 backend/konnaxion/smart_vote/
 ```
 
+## Keep three ownership layers separate
+
+A ballot/stance/argument impact recorded by a civic domain is a source fact under that domain's rules. A baseline aggregation reflects those facts without rewriting them. A Smart Vote reading interprets them using explicit lens and relevance/EkoH context; it is advisory unless a separately governed decision protocol makes a binding decision. A Konsensus presentation can display all three without acquiring their state ownership.
+
+The platform's administrative configuration of Konsensus belongs to KonTrol; the user-facing decision experience belongs to ethiKos. EkoH is the owner of expertise and disclosure, not of ballots. Orgo may receive an explicit admitted operational request; the advisory output or consultation event is not by itself a Task. The local release and managed capsule gates remain separate from any claimed legitimacy of a decision.
+
+**Source basis (7 December snapshot):** `Konnaxion/docs/Technical-Reference/BOUNDARIES_AND_OWNERSHIP.md`; `Konnaxion/docs/Technical-Reference/QUALIFICATION_STATUS.md`. Source inspection only; no fresh test run.
+
 ## Core rule
 
 ```text

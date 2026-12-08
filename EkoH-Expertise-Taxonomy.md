@@ -58,3 +58,20 @@ The target profile invariant is **10 / 26 / 77 = 113 categories**.
 - [[Implementation Alignment|Implementation-Alignment]]
 
 External reference: UNESCO Institute for Statistics, ISCED-F 2013 and the current ISCED revision process.
+
+## Référence propriétaire — snapshot du 7 décembre 2026
+
+Implementation plan; not automatic expertise certification.
+
+### EkoH — catalogue ESCO et Kristal EkoH
+
+Statut : conception candidate et prévol des sources implémenté. Ce document complète les contrats EkoH et Smart Vote ; il ne les remplace pas. Les fonctionnalités de profils, d'admission, de recherche et de partage ci-dessous ne sont pas encore livrées.
+
+### Responsabilités et limites
+
+- `konnaxion.ekoh` possède l'import du catalogue officiel et ses projections applicatives ; CITE-F et les scores historiques gardent leurs responsabilités. Aucune déclaration ESCO ne modifie le poids Smart Vote.
+- Arketype PRF-24 `kristal-ekoh` décrit un portfolio personnel candidat `arketype.kristal-ekoh.candidate/0.1`. Le brouillon Savoir-Faire n'est pas un second format adopté. Le Framework reste propriétaire de l'admission native ; la frontière Konnaxion demeure v7 `7.0.0-draft.3.1`. Un workspace v11 n'est pas automatiquement lisible ou admis par Konnaxion.
+- Konnaxion Worlds possède la résolution de release et le routage. Les données personnelles et décisions de partage restent dans leur contexte. Un catalogue de référence partagé, immutable par version et explicitement routé, est la cible à qualifier sur PostgreSQL. Ne pas introduire de repli de requêtes personnelles vers `public` et ne pas changer l'empreinte fixture CITE-F.
+- Wikidata, Skope, diK et Kristalizer peuvent contribuer aux alignements revus, mais ne sont pas des dépendances d'exploitation du catalogue ESCO. Aucun identifiant KQ n'est inventé.
+
+Source du dépôt : `docs/Technical-Reference/EkoH Smart Vote/EkoH - ESCO and Kristal EkoH - Implementation Plan.md` (extrait documentaire ; les résultats de test mentionnés sont ceux de la source, non réexécutés pour cette mise à jour).

@@ -13,6 +13,21 @@ Korum is the logical structured-deliberation capability inside the ethiKos domai
 - `DiscussionParticipantRole` — participant role;
 - `DiscussionVisibilitySetting` — visibility policy.
 
+## Physical data model — snapshot reference
+
+`backend/konnaxion/ethikos/models.py` was parsed statically. The table lists direct field declarations, not the full database schema, migration state, authorization rules, or live API serialization. It intentionally omits values and user records.
+
+| Model | Directly declared fields (field types) | Source line |
+|---|---|---|
+| `EthikosTopic` | `title` (CharField), `description` (TextField), `status` (CharField), `total_votes` (PositiveIntegerField), `last_activity` (DateTimeField), `created_at` (DateTimeField), `category` (ForeignKey), `created_by` (ForeignKey), `expertise_category` (ForeignKey) | 112 |
+| `EthikosStance` | `value` (SmallIntegerField), `timestamp` (DateTimeField), `user` (ForeignKey), `topic` (ForeignKey) | 75 |
+| `EthikosArgument` | `content` (TextField), `side` (CharField), `is_hidden` (BooleanField), `created_at` (DateTimeField), `updated_at` (DateTimeField), `parent` (ForeignKey), `user` (ForeignKey), `topic` (ForeignKey) | 25 |
+| `ArgumentSource` | `argument` (ForeignKey), `url` (URLField), `title` (CharField), `excerpt` (TextField), `source_type` (CharField), `citation_text` (TextField), `quote` (TextField), `note` (TextField), `is_removed` (BooleanField), `created_by` (ForeignKey), `created_at` (DateTimeField), `updated_at` (DateTimeField) | 158 |
+| `ArgumentImpactVote` | `argument` (ForeignKey), `user` (ForeignKey), `value` (PositiveSmallIntegerField), `created_at` (DateTimeField), `updated_at` (DateTimeField) | 210 |
+| `ArgumentSuggestion` | `topic` (ForeignKey), `parent` (ForeignKey), `accepted_argument` (ForeignKey), `side` (CharField), `content` (TextField), `status` (CharField), `created_by` (ForeignKey), `reviewed_by` (ForeignKey), `reviewed_at` (DateTimeField), `created_at` (DateTimeField), `updated_at` (DateTimeField) | 252 |
+| `DiscussionParticipantRole` | `topic` (ForeignKey), `user` (ForeignKey), `role` (CharField), `assigned_by` (ForeignKey), `created_at` (DateTimeField), `updated_at` (DateTimeField) | 339 |
+| `DiscussionVisibilitySetting` | `topic` (OneToOneField), `participation_type` (CharField), `author_visibility` (CharField), `vote_visibility` (CharField), `changed_by` (ForeignKey), `created_at` (DateTimeField), `updated_at` (DateTimeField) | 399 |
+
 ## Important separations
 
 ```text

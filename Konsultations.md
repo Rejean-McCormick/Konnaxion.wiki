@@ -32,4 +32,4 @@ A consultation can be bound to Smart Vote through an explicit source/consultatio
 
 ## Orgo relationship
 
-No active Orgo adapter is implemented in the current Konnaxion snapshot. A future workflow integration must treat Orgo Case/Task as external workflow objects, not as aliases for Konnaxion consultations.
+Konnaxion now documents product-owned `DecisionRecord`, durable `InteractionEmission`, `governance.decision.execute/1.0.0` construction and authenticated `accountability.impact.publish/1.0.0` ingress. The existence of this IK implementation does not establish a consultation-specific adopted workflow, or end-to-end qualification against the current Orgo runtime. Orgo Case/Task remain external workflow objects, not aliases for consultations. See `docs/Technical-Reference/INTERACTION_KERNEL_INTEGRATION.md` and `docs/Technical-Reference/BOUNDARIES_AND_OWNERSHIP.md`.

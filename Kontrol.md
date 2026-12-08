@@ -16,6 +16,16 @@ backend/konnaxion/kontrol/
 
 The backend also exposes administration/reporting views for usage, performance and Smart Vote reporting.
 
+## Physical data model — snapshot reference
+
+`backend/konnaxion/kontrol/models.py` was parsed statically. The table lists direct field declarations, not the full database schema, migration state, authorization rules, or live API serialization. It intentionally omits values and user records.
+
+| Model | Directly declared fields (field types) | Source line |
+|---|---|---|
+| `AuditLog` | `actor` (ForeignKey), `actor_name` (CharField), `role` (CharField), `action` (CharField), `module` (CharField), `target` (CharField), `ip_address` (GenericIPAddressField), `status` (CharField), `details` (JSONField) | 8 |
+| `ModerationTicket` | `content_snippet` (TextField), `full_content` (TextField), `target_id` (CharField), `target_type` (CharField), `author` (ForeignKey), `author_reputation_score` (IntegerField), `report_reason` (CharField), `report_count` (PositiveIntegerField), `severity` (CharField), `status` (CharField), `resolved_by` (ForeignKey), `resolution_note` (TextField) | 79 |
+| `KonsensusConfig` | `allow_anonymous_voting` (BooleanField), `auto_close_votes` (BooleanField), `quorum_percentage` (DecimalField), `passing_threshold` (DecimalField), `default_voting_duration_days` (PositiveIntegerField), `extra_settings` (JSONField) | 165 |
+
 ## Current UI
 
 ```text
