@@ -40,3 +40,17 @@ The backend also exposes administration/reporting views for usage, performance a
 ## Ownership rule
 
 Kontrol may present and administrate multiple Konnaxion domains, but the existence of an admin screen does not transfer the underlying domain ownership to Kontrol.
+
+## Captures d’écran — RenderOps (17 décembre 2026)
+
+Captures réelles de la campagne locale de décembre 2026 (World de démonstration Cuba). Les états vides et données affichées correspondent au contexte de test. Les vues v17 précèdent le dernier ajustement de l’en-tête.
+
+### Gouvernance et modération
+
+![Kontrol — Gouvernance et modération](images/renderops/2026-12-17/kontrol/kontrol_dashboard--1440--facetLight--fr--v17_1.png)
+
+*1440×900 · facetLight · FR · RenderOps v17.1 — Vue de plateforme et modération .*
+
+![Kontrol — Mobile, Facet Dark](images/renderops/2026-12-17/kontrol/kontrol_dashboard--390--facetDark--fr--v17_1.png)
+
+*390×900 · facetDark · FR · RenderOps v17.1 — Vue de gouvernance en thème sombre.*

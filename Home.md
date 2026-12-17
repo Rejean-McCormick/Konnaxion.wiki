@@ -94,3 +94,7 @@ No active Orgo, Kristal or SemantiK Architect adapter is present in the supplied
 Voir [[Integration-Verification-2026-10-27]] pour les versions et frontières des dépôts satellites, avec preuves et limites.
 
 - [Contract shapes in the snapshot](Snapshot-Contract-Reference)
+
+## Captures des applications — décembre 2026
+
+- [Galerie des applications Konnaxion — RenderOps](RenderOps-Captures-2026-12-17)

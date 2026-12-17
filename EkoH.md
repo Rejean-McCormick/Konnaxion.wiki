@@ -69,3 +69,13 @@ EkoH may influence a declared advisory reading. It does not own the source vote/
 ## K-Port
 
 K-Port is an **EkoH evidence application/gateway**. It can normalize/qualify evidence entering the EkoH boundary; it is not a peer system of Konnaxion and does not own EkoH scores.
+
+## Captures d’écran — RenderOps (17 décembre 2026)
+
+Captures réelles de la campagne locale de décembre 2026 (World de démonstration Cuba). Les états vides et données affichées correspondent au contexte de test. Les vues v17 précèdent le dernier ajustement de l’en-tête.
+
+### Expertise et confiance
+
+![EkoH — Expertise et confiance](images/renderops/2026-12-17/ekoh/ekoh_dashboard--1440--facetLight--fr--v17.png)
+
+*1440×900 · facetLight · FR · RenderOps v17 — Tableau de bord et état sans profil canonique disponible.*
