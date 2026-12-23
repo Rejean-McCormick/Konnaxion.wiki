@@ -1,5 +1,11 @@
 # Konnaxion
 
+<!-- koa-wiki-source-review-20261223:begin -->
+> **Source review — 23 December 2026.** The current source adds guarded v2 decision replay and an explicit Koali preparation boundary.
+>
+> **Version/scope: ** Owner governance/identity/World boundary; local development evidence. See [Source review — 23 December 2026](Etat-du-snapshot-2026-12-23) for sources, limitations and dated evidence.
+<!-- koa-wiki-source-review-20261223:end -->
+
 > **December 7, 2026 snapshot update.** FakePlant 900 has guarded fixture import and collision handling in source. It is not evidence that Neon, SSO or a common runtime is deployed.
 
 - [FakePlant Synthetic Persona Boundary](FakePlant-Synthetic-Persona-Boundary)

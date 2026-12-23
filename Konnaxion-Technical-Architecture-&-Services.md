@@ -1,5 +1,9 @@
 # Konnaxion – Technical Architecture & Services
 
+<!-- koa-wiki-source-review-20261223:topic -->
+> **23 December 2026 source update.** The profile governance.decision.execute/1.0.0 remains the adopted IK contract. An acceptance receipt is not the business result; retain the owner distinction from Orgo’s operational work. [Source review — 23 December 2026](Etat-du-snapshot-2026-12-23).
+
+
 ## Product ownership, context infrastructure and operational boundary
 
 | Domain | Owns | Does not own |

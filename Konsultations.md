@@ -1,5 +1,9 @@
 # Konsultations — Consultation and Formal Participation
 
+<!-- koa-wiki-source-review-20261223:topic -->
+> **23 December 2026 source update.** Ordinary Koali opening does not authorize migration: explicit -PrepareKonnaxion and a separately identified target are required. An unavailable database is not permission to initialize one. [Source review — 23 December 2026](Etat-du-snapshot-2026-12-23).
+
+
 Konsultations is Konnaxion's logical consultation/intake/formal-participation boundary.
 
 The current snapshot contains a dedicated frontend `konsultations` module and ethiKos demo-import structures for consultations and consultation votes. The architecture rule is more important than physical placement: **formal source participation must remain distinct from Smart Vote derived readings and from Korum topic stances.**

@@ -1,5 +1,9 @@
 # Konnaxion — Implementation Alignment
 
+<!-- koa-wiki-source-review-20261223:topic -->
+> **23 December 2026 source update.** New decisions with complete provenance use decision:v2 keys for the source World/release/decision/revision and target organization/World. Existing keys, envelopes, status and owner identifiers are retained; an ambiguous or divergent replay requires owner reconciliation, never forced renaming. [Source review — 23 December 2026](Etat-du-snapshot-2026-12-23).
+
+
 > **December 7, 2026 update:** FakePlant 900 has guarded fixture import and collision handling in source. It is not evidence that Neon, SSO or a common runtime is deployed. See [FakePlant Synthetic Persona Boundary](FakePlant-Synthetic-Persona-Boundary). Dated evidence below retains its original scope.
 
 ## October 27, 2026 — source-verified update
